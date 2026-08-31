@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Node
+node_modules/
+
+# Artefactos de empaquetado de la extensión
+*.crx
+*.pem

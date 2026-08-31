@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opciones · DeepSeek Price Watch</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>⚙️ Opciones · DeepSeek Price Watch</h1>
+      <p>Configura cómo y cuándo quieres recibir los avisos de tarifa barata.</p>
+    </header>
+
+    <form id="options-form" class="card">
+      <div class="field">
+        <label for="timezone">Zona horaria</label>
+        <p class="hint">
+          Se usa para mostrar las horas en tu zona. En "Automática" se detecta la del
+          sistema. Para Canarias elige <strong>Atlantic/Canary</strong>, que gestiona el
+          horario de verano automáticamente (UTC+0 en invierno, UTC+1 en verano).
+        </p>
+        <select id="timezone" name="timezone"></select>
+        <input type="text" id="timezone-custom" class="hidden"
+               placeholder="Escribe una zona IANA, p. ej. America/Argentina/Buenos_Aires"
+               list="tz-suggestions" autocomplete="off">
+        <datalist id="tz-suggestions"></datalist>
+        <p id="tz-resolved" class="resolved"></p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="advance-minutes">Minutos de antelación para el aviso</label>
+          <input type="number" id="advance-minutes" min="0" max="120" step="1" value="15">
+        </div>
+        <div class="field">
+          <label for="check-interval">Intervalo de comprobación (minutos)</label>
+          <input type="number" id="check-interval" min="1" max="60" step="1" value="5">
+        </div>
+      </div>
+
+      <div class="field checkbox">
+        <label>
+          <input type="checkbox" id="notifications-enabled" checked>
+          Activar notificaciones del sistema
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn primary">Guardar</button>
+        <button type="button" id="restore" class="btn">Restaurar valores por defecto</button>
+        <span id="save-status" class="save-status"></span>
+      </div>
+    </form>
+
+    <section class="card preview">
+      <h2>Vista previa en vivo</h2>
+      <p class="hint">Así se aplicaría la regla con la configuración actual.</p>
+      <div class="clocks">
+        <div class="clock">
+          <span>Tu zona</span>
+          <strong id="preview-local">--:--:--</strong>
+        </div>
+        <div class="clock">
+          <span>Pekín (UTC+8)</span>
+          <strong id="preview-beijing">--:--:--</strong>
+        </div>
+      </div>
+      <p id="preview-state" class="state"></p>
+      <p id="preview-next" class="next"></p>
+    </section>
+
+    <section class="card rules">
+      <h2>Reglas de precios (agosto 2026)</h2>
+      <ul>
+        <li><strong class="red">Pico (cara):</strong> lunes a viernes de 09:00–12:00 y 14:00–18:00, hora de Pekín.</li>
+        <li><strong class="green">Valle (barata):</strong> el resto de horas y todo el sábado y el domingo.</li>
+        <li>La tarifa valle cuesta la <strong>mitad</strong> que la pico (−50 %).</li>
+      </ul>
+    </section>
+  </main>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

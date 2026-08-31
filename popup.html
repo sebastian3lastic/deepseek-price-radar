@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeepSeek Price Watch</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="logo">📡</span>
+      <div>
+        <h1>DeepSeek Price Watch</h1>
+        <p id="subtitle">Tarifas de la API según la hora de Pekín</p>
+      </div>
+    </div>
+    <span id="status-pill" class="pill">…</span>
+  </header>
+
+  <section class="clocks">
+    <div class="clock">
+      <span class="clock-label">🕐 Tu hora</span>
+      <span id="local-time" class="clock-value">--:--:--</span>
+      <span id="local-tz" class="clock-tz">Zona: …</span>
+    </div>
+    <div class="clock">
+      <span class="clock-label">🐉 Pekín (UTC+8)</span>
+      <span id="beijing-time" class="clock-value">--:--:--</span>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="row">
+      <span>Estado de la tarifa</span>
+      <strong id="state-label">…</strong>
+    </div>
+    <div class="row">
+      <span>Próximo cambio</span>
+      <strong id="next-change">…</strong>
+    </div>
+    <div class="row">
+      <span>Próximo inicio de valle</span>
+      <strong id="next-valley">…</strong>
+    </div>
+  </section>
+
+  <p class="discount">💡 En tarifa valle la API cuesta la <strong>mitad</strong> (−50 %).</p>
+
+  <footer class="actions">
+    <button id="check-now" class="btn primary">↻ Comprobar ahora</button>
+    <button id="open-options" class="btn">⚙️ Ajustes</button>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
